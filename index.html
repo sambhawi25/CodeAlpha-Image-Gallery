@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Image Gallery | CodeAlpha</title>
+    
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 40px 20px;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .gallery-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gallery-subtitle {
+            color: #94a3b8;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Gallery Grid (Responsive Design) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 3/2;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        /* Hover Effects & Smooth Transitions */
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay span {
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: 2px solid #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .overlay span {
+            transform: translateY(0);
+        }
+
+        /* Lightbox Modal View */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(2, 6, 23, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 85%;
+            max-height: 80%;
+            text-align: center;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 8px;
+            border: 3px solid #334155;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            animation: zoomIn 0.3s ease;
+        }
+
+        #lightboxCaption {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            color: #cbd5e1;
+        }
+
+        /* Navigation Buttons */
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: #94a3b8;
+            font-size: 40px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #ef4444;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid #475569;
+            color: white;
+            font-size: 24px;
+            padding: 12px 18px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: #38bdf8;
+            border-color: #38bdf8;
+            color: #0f172a;
+        }
+
+        .prev-btn { left: 30px; }
+        .next-btn { right: 30px; }
+
+        /* Animations */
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Mobile Responsive Controls */
+        @media (max-width: 600px) {
+            .nav-btn { padding: 8px 12px; font-size: 18px; }
+            .prev-btn { left: 10px; }
+            .next-btn { right: 10px; }
+            .close-btn { top: 15px; right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gallery-container">
+        <h1 class="gallery-title">Interactive Image Gallery</h1>
+        <p class="gallery-subtitle">CodeAlpha Frontend Internship - Task 1</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item" data-index="0">
+                <img src="https://picsum.photos/id/1015/600/400" alt="Beautiful Mountains">
+                <div class="overlay"><span>Landscape</span></div>
+            </div>
+            <div class="gallery-item" data-index="1">
+                <img src="https://picsum.photos/id/1016/600/400" alt="Serene Ocean">
+                <div class="overlay"><span>Ocean</span></div>
+            </div>
+            <div class="gallery-item" data-index="2">
+                <img src="https://picsum.photos/id/1025/600/400" alt="Wild Forest">
+                <div class="overlay"><span>Forest</span></div>
+            </div>
+            <div class="gallery-item" data-index="3">
+                <img src="https://picsum.photos/id/1035/600/400" alt="Urban Architecture">
+                <div class="overlay"><span>Architecture</span></div>
+            </div>
+            <div class="gallery-item" data-index="4">
+                <img src="https://picsum.photos/id/1043/600/400" alt="Mist and Trees">
+                <div class="overlay"><span>Nature</span></div>
+            </div>
+            <div class="gallery-item" data-index="5">
+                <img src="https://picsum.photos/id/1050/600/400" alt="Golden Desert">
+                <div class="overlay"><span>Desert</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightboxModal">
+        <span class="close-btn">&times;</span>
+        <button class="nav-btn prev-btn">&#10094;</button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="">
+            <div id="lightboxCaption"></div>
+        </div>
+        <button class="nav-btn next-btn">&#10095;</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const lightbox = document.getElementById('lightboxModal');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const closeBtn = document.querySelector('.close-btn');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            
+            let currentIndex = 0;
+
+            // Function to show image in lightbox
+            const showImage = (index) => {
+                currentIndex = index;
+                const item = galleryItems[currentIndex];
+                const imgUrl = item.querySelector('img').src;
+                const captionText = item.querySelector('img').alt;
+
+                lightboxImg.src = imgUrl;
+                lightboxCaption.textContent = captionText;
+                lightbox.classList.add('active');
+            };
+
+            // Click event for each gallery item
+            galleryItems.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    showImage(index);
+                });
+            });
+
+            // Close Lightbox function
+            const closeLightbox = () => {
+                lightbox.classList.remove('active');
+            };
+
+            closeBtn.addEventListener('click', closeLightbox);
+            
+            // Close when clicking outside the image
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            // Next Image function
+            const nextImage = () => {
+                currentIndex = (currentIndex + 1) % galleryItems.length;
+                showImage(currentIndex);
+            };
+
+            // Previous Image function
+            const prevImage = () => {
+                currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+                showImage(currentIndex);
+            };
+
+            nextBtn.addEventListener('click', nextImage);
+            prevBtn.addEventListener('click', prevImage);
+
+            // Keyboard navigation (Arrow keys & Escape)
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') nextImage();
+                if (e.key === 'ArrowLeft') prevImage();
+            });
+        });
+    </script>
+</body>
+</html>
